@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>K-TOP 족구 홍보 샘플</title>
+  <style>
+    /*
+      Design direction (own-look):
+      Candidates:
+        1) Outdoor jokgu court at dusk (rich turf green + crisp white court lines + warm stadium floodlight glow)
+        2) Wooden community gym floor with chalk scoreboard
+        3) Red running track with digital timer board
+      Chosen: Outdoor jokgu court (turf green ground #135d3b, deep night-turf dark mode #0b2619,
+      crisp white court line markings, bright yellow-orange ball accent #ffcf33).
+      Everything sits inside court zones separated by crisp white lines like a real match sheet.
+    */
+    :root {
+      --court: #135d3b;
+      --court-deep: #0e4a2f;
+      --court-light: #1a6f47;
+      --line: rgba(255, 255, 255, 0.88);
+      --line-soft: rgba(255, 255, 255, 0.24);
+      --ink: #ffffff;
+      --ink-sub: rgba(255, 255, 255, 0.86);
+      --ink-muted: rgba(255, 255, 255, 0.7);
+      --accent: #ffd43b;
+      --accent-ink: #17231c;
+      --card-bg: rgba(9, 43, 27, 0.56);
+      --card-strong: #0c3b25;
+      --ok: #8ce99a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --court: #0b2e1e;
+        --court-deep: #071f14;
+        --court-light: #11402a;
+        --line: rgba(244, 249, 246, 0.82);
+        --line-soft: rgba(244, 249, 246, 0.2);
+        --card-bg: rgba(6, 24, 15, 0.7);
+        --card-strong: #092417;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--court);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 42% at 50% 0%, rgba(255, 236, 153, 0.22), transparent 65%),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 56px,
+          rgba(255, 255, 255, 0.03) 56px,
+          rgba(255, 255, 255, 0.03) 112px
+        ),
+        var(--court);
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Sample banner at very top */
+    .sample-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line-soft);
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin-bottom: 16px;
+    }
+    .sample-ribbon strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Hero court zone */
+    .hero {
+      position: relative;
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.16) 100%);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    /* Net center line */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--line) 0 18px,
+        transparent 18px 26px
+      );
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .court-arc {
+      position: absolute;
+      top: -64px;
+      right: -46px;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--ink);
+      border: 1px solid var(--line-soft);
+    }
+
+    .pill.accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    h1 {
+      font-family: "Black Han Sans", "Do Hyeon", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: clamp(40px, 10vw, 62px);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-sub);
+      margin: 0 0 22px;
+      max-width: 34em;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      flex: 1 1 160px;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink);
+      border-color: var(--line);
+      flex: 1 1 160px;
+    }
+
+    /* Section framing */
+    .zone {
+      border: 2px solid var(--line-soft);
+      border-radius: 16px;
+      background: var(--card-bg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .zone-title {
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: 24px;
+      margin: 0 0 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Scoreboard schedule grid */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .slot {
+      border: 1.5px solid var(--line-soft);
+      border-radius: 12px;
+      background: var(--card-strong);
+      padding: 14px 14px;
+    }
+
+    .slot-day {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .slot-time {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    .slot-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      border-top: 1px dashed var(--line-soft);
+      padding-top: 12px;
+      font-size: 15px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .meta-label {
+      color: var(--ink-muted);
+      flex: 0 0 auto;
+    }
+    .meta-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Points */
+    .points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .point {
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line-soft);
+    }
+    .point h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .point p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    /* FAQ accordion */
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+    .faq-item {
+      border: 1.5px solid var(--line-soft);
+      border-radius: 12px;
+      background: var(--card-strong);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-q span.plus {
+      font-size: 20px;
+      color: var(--accent);
+      flex: 0 0 auto;
+      transition: transform 0.15s ease;
+    }
+    .faq-item.open .faq-q span.plus {
+      transform: rotate(45deg);
+    }
+    .faq-a {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 14px;
+      color: var(--ink-sub);
+      border-top: 1px solid var(--line-soft);
+      padding-top: 10px;
+    }
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Inquiry form */
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-sub);
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line-soft);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .field input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+    .field select option {
+      color: #111;
+      background: #fff;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line-soft);
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ok);
+      background: rgba(140, 233, 154, 0.14);
+      font-size: 14px;
+      color: #e9ffe9;
+    }
+    .status-box.show {
+      display: block;
+    }
+
+    .saved-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .saved-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+    .del-btn {
+      min-height: 36px;
+      min-width: 52px;
+      border-radius: 8px;
+      border: 1px solid var(--line-soft);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed var(--line-soft);
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    .footer-note p {
+      margin: 0 0 12px;
+    }
+    .prompt-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid var(--line);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 680px) {
+      .wrap { padding: 24px 24px 36px; }
+      .hero { padding: 36px 32px 32px; }
+      .zone { padding: 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="sample-ribbon">
+      <span><strong>홍보용 샘플</strong> · 동네 동호회·학원·공방 한 페이지 제작 예시</span>
+      <span>PC·폰 자동 맞춤</span>
+    </div>
+
+    <section class="hero">
+      <svg class="court-arc" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="80" stroke="white" stroke-width="5"/>
+        <path d="M22 100C60 72 140 72 178 100" stroke="white" stroke-width="4"/>
+        <path d="M22 100C60 128 140 128 178 100" stroke="white" stroke-width="4"/>
+        <path d="M100 20C74 60 74 140 100 180" stroke="white" stroke-width="4"/>
+      </svg>
+
+      <div class="hero-top">
+        <span class="pill accent">신규 회원 2명 모집 중</span>
+        <span class="pill">현재 28명 활동</span>
+        <span class="pill">대구 서구 상리공원</span>
+      </div>
+
+      <h1>K-TOP 족구</h1>
+      <p class="hero-sub">
+        퇴근 후 땀 한 번, 주말 저녁 웃음 한 판.<br />
+        매주 수요일·토요일 상리공원 족구장에서 함께 공 차요.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#apply">체험·가입 문의하기</a>
+        <a class="btn btn-outline" href="https://www.daangn.com/kr/group/challenge/wPMWQ3Rj?utm_medium=copy_link" target="_blank" rel="noopener">당근 모임 보기</a>
+      </div>
+    </section>
+
+    <section class="zone" aria-label="모임 일정">
+      <h2 class="zone-title">정기 운동 일정</h2>
+      <div class="board">
+        <div class="slot">
+          <div class="slot-day">매주 수요일</div>
+          <div class="slot-time">19:00</div>
+          <div class="slot-note">평일 저녁 · 가볍게 몸 풀고 게임</div>
+        </div>
+        <div class="slot">
+          <div class="slot-day">매주 토요일</div>
+          <div class="slot-time">18:30</div>
+          <div class="slot-note">주말 저녁 · 풀 게임 & 친목</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-row">
+          <span class="meta-label">운동 장소</span>
+          <span class="meta-val">대구 서구 상리공원 족구장</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">모집 인원</span>
+          <span class="meta-val">2명 추가 모집 (초보·중급 환영)</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">모임장</span>
+          <span class="meta-val">천지인 (당근 모임 운영)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" aria-label="모임 특징">
+      <h2 class="zone-title">이런 분들께 딱 맞아요</h2>
+      <div class="points">
+        <div class="point">
+          <h3>부담 없는 분위기</h3>
+          <p>실력보다 함께 웃으며 꾸준히 운동하는 걸 우선해요. 처음 오시는 분도 금방 어울려요.</p>
+        </div>
+        <div class="point">
+          <h3>주 2회 꾸준한 루틴</h3>
+          <p>수요일·토요일 정해진 시간에 모여서 운동 습관 만들기 좋아요.</p>
+        </div>
+        <div class="point">
+          <h3>가까운 동네 코트</h3>
+          <p>대구 서구 평리동·중리동 근처 상리공원이라 퇴근 후 들르기 편해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" aria-label="자주 묻는 질문">
+      <h2 class="zone-title">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q" aria-expanded="true">
+            <span>족구가 거의 처음인데 나가도 될까요?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">네, 괜찮아요! 공 다루는 법부터 편하게 같이 맞춰 가니까 부담 없이 오시면 됩니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>준비물은 무엇을 챙겨야 하나요?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">움직이기 편한 운동복, 운동화(족구화), 개인 물통만 챙겨 오시면 됩니다. (실제 납품 시 모임 규정에 맞게 수정)</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>회비나 체험 비용은 얼마인가요?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">샘플 페이지라 금액은 비워 두었어요. 실제 사이트에서는 모임장님이 정한 월 회비·게스트비를 여기에 정확히 넣어 드려요.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" id="apply" aria-label="체험 및 가입 문의">
+      <h2 class="zone-title">체험·가입 문의 남기기 (샘플)</h2>
+      <form id="inquiry-form" class="form-grid">
+        <div class="field">
+          <label for="name">닉네임 또는 성함</label>
+          <input id="name" type="text" placeholder="예: 홍길동" required maxlength="30" />
+        </div>
+
+        <div class="field">
+          <label for="level">족구 경험</label>
+          <select id="level">
+            <option value="초보">초보 (가볍게 배우며 치고 싶어요)</option>
+            <option value="중급">중급 (기본기·게임 가능해요)</option>
+            <option value="상급">상급 (대회 경험 있어요)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>희망 요일</label>
+          <div class="chip-row" role="group" aria-label="희망 요일 선택">
+            <button type="button" class="chip selected" data-day="수·토 둘 다">수·토 둘 다</button>
+            <button type="button" class="chip" data-day="수요일 저녁">수요일 저녁</button>
+            <button type="button" class="chip" data-day="토요일 저녁">토요일 저녁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">문의 접수 체험하기</button>
+      </form>
+
+      <div id="status-box" class="status-box" role="status"></div>
+      <div id="saved-list" class="saved-list" aria-label="저장된 샘플 문의 목록"></div>
+    </section>
+
+    <section class="footer-note">
+      <p>
+        이 화면은 동네 동호회·학원·공방에 납품할 수 있는 <strong>1페이지 홍보 사이트 샘플</strong>이에요.
+        실제 판매할 때는 글·사진·지도·카카오톡·전화 버튼만 그 가게/모임 정보로 바꿔서 바로 납품하면 됩니다.
+      </p>
+      <a class="prompt-link" href="https://www.daangn.com/kr/group/challenge/wPMWQ3Rj?utm_medium=copy_link" target="_blank" rel="noopener">당근 모임에서 문의·가입 신청하기</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // FAQ toggle
+      document.querySelectorAll('.faq-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          var isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      // Day chips
+      var selectedDay = '수·토 둘 다';
+      document.querySelectorAll('.chip[data-day]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.chip[data-day]').forEach(function (c) {
+            c.classList.remove('selected');
+          });
+          chip.classList.add('selected');
+          selectedDay = chip.getAttribute('data-day');
+        });
+      });
+
+      // Sample inquiry storage (one key per entry so edits never collide)
+      var PREFIX = 'ktop_inquiry_';
+      var form = document.getElementById('inquiry-form');
+      var nameInput = document.getElementById('name');
+      var levelSelect = document.getElementById('level');
+      var statusBox = document.getElementById('status-box');
+      var savedList = document.getElementById('saved-list');
+
+      function listEntries() {
+        var rows = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf(PREFIX) === 0) {
+              var raw = localStorage.getItem(k);
+              try {
+                rows.push({ key: k, data: JSON.parse(raw) });
+              } catch (e) {}
+            }
+          }
+        } catch (e) {}
+        rows.sort(function (a, b) {
+          return (b.data.ts || 0) - (a.data.ts || 0);
+        });
+        return rows;
+      }
+
+      function renderSaved() {
+        var rows = listEntries();
+        savedList.innerHTML = '';
+        rows.forEach(function (row) {
+          var div = document.createElement('div');
+          div.className = 'saved-row';
+          var text = document.createElement('span');
+          text.textContent = row.data.name + ' · ' + row.data.level + ' · ' + row.data.day;
+          var del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'del-btn';
+          del.textContent = '삭제';
+          del.addEventListener('click', function () {
+            try { localStorage.removeItem(row.key); } catch (e) {}
+            renderSaved();
+          });
+          div.appendChild(text);
+          div.appendChild(del);
+          savedList.appendChild(div);
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = nameInput.value.trim();
+        if (!name) return;
+        var entry = {
+          name: name,
+          level: levelSelect.value,
+          day: selectedDay,
+          ts: Date.now()
+        };
+        var key = PREFIX + entry.ts;
+        try {
+          localStorage.setItem(key, JSON.stringify(entry));
+        } catch (err) {}
+        statusBox.textContent = name + '님(' + entry.level + ', ' + entry.day + ') 샘플 문의가 저장됐어요! 실제 사이트에서는 모임장 카톡·문자로 바로 알림이 갑니다.';
+        statusBox.classList.add('show');
+        nameInput.value = '';
+        renderSaved();
+      });
+
+      renderSaved();
+    })();
+  </script>
+</body>
+</html>
